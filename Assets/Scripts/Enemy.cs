@@ -10,6 +10,7 @@ public class Enemy : MonoBehaviour, IDamageable
     public Animator animator;
 
     public EnemyHealthBar HealthBar;
+    public DamageNumberSpawner DamageNumbers; //brojevi stete iz poola (objekt u sceni)
 
     [Header("Loot drop")]
     public GameObject LootBagPrefab;
@@ -96,7 +97,7 @@ public class Enemy : MonoBehaviour, IDamageable
         {
             HealthBar.gameObject.SetActive(true);
         }
-        DamageNumber.Spawn(transform.position + Vector3.up * 2.3f, amount, new Color(1f, 0.85f, 0.3f));
+        if (DamageNumbers != null) DamageNumbers.Spawn(transform.position + Vector3.up * 2.3f, amount, new Color(1f, 0.85f, 0.3f));
         SFX.PlayAt(SFX.Instance.EnemyHit, transform.position);
         if (Health <= 0)
         {

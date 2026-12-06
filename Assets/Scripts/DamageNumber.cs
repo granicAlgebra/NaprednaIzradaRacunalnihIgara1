@@ -1,7 +1,8 @@
 using UnityEngine;
+using UnityEngine.Pool;
 using TMPro;
 
-//Broj stete koji odleti iznad glave i nestane
+//Broj stete koji odleti iznad glave i nestane. Stvara ga DamageNumberSpawner iz poola.
 public class DamageNumber : MonoBehaviour
 {
     public float Lifetime = 0.9f;
@@ -11,24 +12,25 @@ public class DamageNumber : MonoBehaviour
     private float age;
     private Vector3 drift;
     private Vector3 baseScale;
+    private IObjectPool<DamageNumber> pool;
 
-    //Prefab je u Resources pa ga moze stvorit bilo tko
-    public static void Spawn(Vector3 position, int amount, Color color)
+    void Awake()
     {
-        GameObject prefab = Resources.Load<GameObject>("DamageNumber");
-        if (prefab == null) return;
-        GameObject go = Instantiate(prefab, position, Quaternion.identity);
-        DamageNumber dn = go.GetComponent<DamageNumber>();
-        dn.text = go.GetComponent<TextMeshPro>();
-        dn.text.text = amount.ToString();
-        dn.text.color = color;
+        text = GetComponent<TextMeshPro>();
+        baseScale = transform.localScale;
     }
 
-    void Start()
+    //Poziva ga spawner nakon Get - objekt iz poola nije nov, pa se ovdje postavlja SVE stanje
+    public void Show(Vector3 position, int amount, Color color, IObjectPool<DamageNumber> pool)
     {
-        if (text == null) text = GetComponent<TextMeshPro>();
+        this.pool = pool;
+        age = 0;
         drift = new Vector3(Random.Range(-0.4f, 0.4f), 0, 0);
-        baseScale = transform.localScale;
+        transform.position = position;
+        transform.localScale = baseScale;
+        text.SetText("{0}", amount);
+        text.color = color;
+        text.alpha = 1;
     }
 
     void LateUpdate()
@@ -37,7 +39,7 @@ public class DamageNumber : MonoBehaviour
         float t = age / Lifetime;
         if (t >= 1)
         {
-            Destroy(gameObject);
+            pool.Release(this); //umjesto Destroy
             return;
         }
         transform.position += (Vector3.up * RiseSpeed * (1 - t) + drift) * Time.deltaTime;
