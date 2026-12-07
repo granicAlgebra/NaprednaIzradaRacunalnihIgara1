@@ -65,6 +65,7 @@ MonoBehaviour:
   m_overridePlayerVersion: '[UnityEditor.PlayerSettings.bundleVersion]'
   m_GroupAssets:
   - {fileID: 11400000, guid: 146a64ae1fd80bb4ab1aae67fdd39c0a, type: 2}
+  - {fileID: 11400000, guid: 1ac0a6752fce6ea459c12d5c1e2b19bc, type: 2}
   - {fileID: 11400000, guid: ae83a62d60db59e4ab2e503d256480d2, type: 2}
   m_BuildSettings:
     m_LogResourceManagerExceptions: 1
@@ -106,6 +107,7 @@ MonoBehaviour:
     m_LabelNames:
     - default
     - level-1
+    - chunk
   m_SchemaTemplates: []
   m_GroupTemplateObjects:
   - {fileID: 11400000, guid: 71b076ba44803ca40a22af064aea131b, type: 2}

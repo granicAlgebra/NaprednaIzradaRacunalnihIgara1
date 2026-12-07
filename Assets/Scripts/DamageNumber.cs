@@ -53,4 +53,9 @@ public class DamageNumber : MonoBehaviour
             transform.rotation = Camera.main.transform.rotation;
         }
     }
+
+    internal static void Spawn(Vector3 vector3, int taken, Color color)
+    {
+        //throw new System.NotImplementedException();
+    }
 }

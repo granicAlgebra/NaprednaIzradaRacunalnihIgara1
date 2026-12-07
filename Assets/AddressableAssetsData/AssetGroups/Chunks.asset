@@ -1,0 +1,203 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Chunks
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: Chunks
+  m_GUID: b9c1a82e271225045ae6fc37792c255c
+  m_SerializeEntries:
+  - m_GUID: 0590792b335d5f24ca6cd9c244df0297
+    m_Address: Chunk_0_0
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - chunk
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 14cb4675920d4844ca796a08d640f11e
+    m_Address: Chunk_3_0
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - chunk
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 20de14ad06362db449fe58f16748cdcb
+    m_Address: Chunk_4_0
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - chunk
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 2eff6eeac7393a943923f5b4f0310f6f
+    m_Address: Chunk_1_1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - chunk
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 35f8fc6e3b4d30546aeafb06ac3f6003
+    m_Address: Chunk_2_3
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - chunk
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 37e8225366ad0f54a97f432a64565472
+    m_Address: Chunk_0_1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - chunk
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 3df5bbc0d06bf344793c5c41b9a07b2e
+    m_Address: Chunk_4_4
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - chunk
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 4047601c7ca07914ca040fe699643dd4
+    m_Address: Chunk_3_4
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - chunk
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 41fac1159c8b9254bb7b22e9d733d5d2
+    m_Address: Chunk_2_1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - chunk
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 4623794f9a4c80b4fb216c335e8f1410
+    m_Address: Chunk_3_1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - chunk
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 4a581a610cca1654299e96c887af6c2d
+    m_Address: Chunk_1_2
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - chunk
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 4d9262a03c1d0a34e9953d9b5f93345c
+    m_Address: Chunk_0_3
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - chunk
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 529a1ceb9d539c849976beb9ede1aa86
+    m_Address: Chunk_4_3
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - chunk
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 5d83a2c1e48ef1b4c8e655344d585459
+    m_Address: Chunk_0_4
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - chunk
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 674a0634a50ec244eb6050a94e51cc4f
+    m_Address: Chunk_1_3
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - chunk
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 6fc2fc8264b6a4640a12920f825c7af5
+    m_Address: Chunk_3_2
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - chunk
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 7272be986393113499a2a626e576c9cf
+    m_Address: Chunk_3_3
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - chunk
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: 8681782397fd3f848b15d83bec46c068
+    m_Address: Chunk_1_4
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - chunk
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: a553178a2d4539d419b13aec60ab9951
+    m_Address: Chunk_4_1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - chunk
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: bb1d5c0f7bdcdc64fa33db0bc72e3c6e
+    m_Address: Chunk_2_0
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - chunk
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: d5fb7135d61b4a44e8eb18aaf91be8b5
+    m_Address: Chunk_0_2
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - chunk
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: df76eb8ba22cf2f4b93570667384daf5
+    m_Address: Chunk_1_0
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - chunk
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e08378ce4f61eb24cb6fff58e4e09523
+    m_Address: Chunk_4_2
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - chunk
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e12b4cf129705cf4e99a68ce1abbed43
+    m_Address: Chunk_2_4
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - chunk
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  - m_GUID: e4ca21c895d0ea842939c48947f57427
+    m_Address: Chunk_2_2
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - chunk
+    FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 4ed0b0448b07e5a458f3321331f5b421, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: a3ebff4ab76930e4d82fafce6b0b9fbb, type: 2}
+    - {fileID: 11400000, guid: 7abb026d87243b94bbfec696a98a357e, type: 2}
+    m_SchemaDisplayOrder:
+    - Chunks_BundledAssetGroupSchema
+    - Chunks_ContentUpdateGroupSchema
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1
