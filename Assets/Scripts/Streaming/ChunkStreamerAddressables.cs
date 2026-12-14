@@ -21,6 +21,10 @@ public class ChunkStreamerAddressables : MonoBehaviour
     readonly List<Vector2Int> _toUnload = new();
     Vector2Int _currentCell = new(int.MinValue, int.MinValue);
 
+    WorldState _world;   // dobiva ga od GameBootstrapa (composition root)
+
+    public void Construct(WorldState world) => _world = world;
+
     void Update()
     {
         Vector2Int cell = new(
@@ -72,7 +76,36 @@ public class ChunkStreamerAddressables : MonoBehaviour
             Debug.LogError($"{SceneName(failed)} nije Addressable. Pokreni Tools -> Chunks -> Make Chunks Addressable.");
             return;
         }
+        InitChunk(handle.Result.Scene);   // objekti chunka dobiju stanje svijeta
         Refresh();   // kad zavrsi: treba li ga vec maknuti?
+    }
+
+    //svakom objektu chunka preda WorldState; objekt sam odluci kako izgleda
+    void InitChunk(Scene scene)
+    {
+        if (!scene.IsValid() || !scene.isLoaded) return;
+
+        foreach (GameObject root in scene.GetRootGameObjects())
+            foreach (IChunkObject obj in root.GetComponentsInChildren<IChunkObject>(true))
+                obj.Init(EnsureWorld());
+    }
+
+    //nakon ucitavanja savea: vec ucitani chunkovi ne prolaze kroz Completed
+    public void InitLoadedChunks()
+    {
+        for (int i = 0; i < SceneManager.sceneCount; i++)
+        {
+            Scene scene = SceneManager.GetSceneAt(i);
+            if (scene.name.StartsWith("Chunk_")) InitChunk(scene);
+        }
+    }
+
+    WorldState EnsureWorld()
+    {
+        if (_world != null) return _world;
+        _world = new WorldState();
+        Debug.LogWarning("ChunkStreamerAddressables: WorldState nije predan (nedostaje GameBootstrap).");
+        return _world;
     }
 
     Vector2Int KeyOf(AsyncOperationHandle<SceneInstance> handle)

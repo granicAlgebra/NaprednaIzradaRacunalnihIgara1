@@ -17,6 +17,11 @@ public class ChunkStreamer : MonoBehaviour
     readonly List<Vector2Int> _toUnload = new();
     Vector2Int _currentCell = new(int.MinValue, int.MinValue);
 
+    WorldState _world;   // dobiva ga od GameBootstrapa (composition root)
+
+    //ovisnost se predaje izvana; streamer je ne trazi
+    public void Construct(WorldState world) => _world = world;
+
     void Update()
     {
         Vector2Int cell = new(
@@ -44,7 +49,11 @@ public class ChunkStreamer : MonoBehaviour
                         "(ili koristi GameObject \"ChunkStreamer (Addressables)\").");
                     continue;
                 }
-                op.completed += _ => Refresh();   // kad zavrsi: treba li ga vec maknuti?
+                op.completed += _ =>
+                {
+                    InitChunk(SceneName(c));         // objekti chunka dobiju stanje svijeta
+                    Refresh();                       // kad zavrsi: treba li ga vec maknuti?
+                };
                 _chunks.Add(c, op);
                 Debug.Log($"Load {SceneName(c)}");
             }
@@ -60,6 +69,36 @@ public class ChunkStreamer : MonoBehaviour
             SceneManager.UnloadSceneAsync(SceneName(c));
             Debug.Log($"Unload {SceneName(c)}");
         }
+    }
+
+    //svakom objektu chunka preda WorldState; objekt sam odluci kako izgleda
+    void InitChunk(string sceneName)
+    {
+        Scene scene = SceneManager.GetSceneByName(sceneName);
+        if (!scene.IsValid() || !scene.isLoaded) return;
+
+        foreach (GameObject root in scene.GetRootGameObjects())
+            foreach (IChunkObject obj in root.GetComponentsInChildren<IChunkObject>(true))
+                obj.Init(EnsureWorld());
+    }
+
+    //nakon ucitavanja savea: vec ucitani chunkovi ne prolaze kroz op.completed
+    public void InitLoadedChunks()
+    {
+        for (int i = 0; i < SceneManager.sceneCount; i++)
+        {
+            Scene scene = SceneManager.GetSceneAt(i);
+            if (scene.name.StartsWith("Chunk_")) InitChunk(scene.name);
+        }
+    }
+
+    WorldState EnsureWorld()
+    {
+        if (_world != null) return _world;
+        _world = new WorldState();
+        Debug.LogWarning("ChunkStreamer: WorldState nije predan (nedostaje GameBootstrap). " +
+            "Napravljen je privremeni - stanje se nece spremati.");
+        return _world;
     }
 
     bool IsInWorld(Vector2Int c) => c.x >= 0 && c.y >= 0 && c.x < _gridSize && c.y < _gridSize;
